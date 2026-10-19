@@ -1,0 +1,59 @@
+# ============================================================
+# InvoiceManager .gitignore
+# 重点：防止真实发票数据进入版本库（发票含公司名/税号等敏感信息）。
+# ============================================================
+
+# ---------- 真实数据 / 隐私（最重要）----------
+# 本地可自备真实发票样本放此目录做手工验证，绝不提交；自动化测试不依赖它
+TestSamples/
+# 运行时数据库（SwiftData），含导入的全部发票数据
+*.store
+*.store-shm
+*.store-wal
+default.store*
+# 任何可能落到项目内的发票原件/导出
+*.pdf
+*.xlsx
+*.zip
+# PDF 文本提取/OCR 中间产物
+*.txt.raw
+
+# ---------- macOS 系统文件 ----------
+.DS_Store
+._.DS_Store
+._*
+.fseventsd
+.Spotlight-V100
+.Trashes
+
+# ---------- Swift Package / Xcode 构建产物 ----------
+.build/
+.swiftpm/
+DerivedData/
+build/
+Package.resolved
+
+# ---------- Xcode 用户级配置（含个人路径/偏好，且会冲突）----------
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+
+# ---------- 性能分析 / 临时 ----------
+*.profraw
+*.profdata
+*.trace
+
+# ---------- 编辑器 ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------- ZCode 工具内部产物（会话计划等，非项目内容）----------
+.zcode/
+
+# Xcode 命令行构建产物（发布构建目录）
+build-release/

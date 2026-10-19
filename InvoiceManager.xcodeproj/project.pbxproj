@@ -1,0 +1,517 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA000001 /* InvoiceManagerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000001 /* InvoiceManagerApp.swift */; };
+		AA000002 /* Invoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000002 /* Invoice.swift */; };
+		AA000003 /* ReimburseGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000003 /* ReimburseGroup.swift */; };
+		AA000004 /* FapiaoParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000004 /* FapiaoParser.swift */; };
+		AA000005 /* ImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000005 /* ImportService.swift */; };
+		AA000006 /* InvoiceFileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000006 /* InvoiceFileStore.swift */; };
+		AA000007 /* PDFTextExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000007 /* PDFTextExtractor.swift */; };
+		AA000008 /* TemplateMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000008 /* TemplateMatcher.swift */; };
+		AA000009 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000009 /* ContentView.swift */; };
+		AA00000A /* CreateGroupSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000A /* CreateGroupSheet.swift */; };
+		AA00000B /* GroupListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000B /* GroupListView.swift */; };
+		AA00000C /* InvoiceDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000C /* InvoiceDetailView.swift */; };
+		AA00000D /* InvoiceListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000D /* InvoiceListView.swift */; };
+		AA00000E /* PDFPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000E /* PDFPreviewView.swift */; };
+		AA00000F /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000F /* DashboardView.swift */; };
+		AA000010 /* InvoiceWorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000010 /* InvoiceWorkspaceView.swift */; };
+		AA000011 /* PieChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000011 /* PieChartView.swift */; };
+		AA000012 /* InvoiceAnalytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000012 /* InvoiceAnalytics.swift */; };
+		AA000013 /* SidebarSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000013 /* SidebarSelection.swift */; };
+		AA000014 /* XlsxWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000014 /* XlsxWriter.swift */; };
+		AA000015 /* InvoiceExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000015 /* InvoiceExporter.swift */; };
+		AA000016 /* ReimbursementPackageExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000016 /* ReimbursementPackageExporter.swift */; };
+		AA000017 /* ReimburseStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000017 /* ReimburseStatus.swift */; };
+		AA000018 /* ExportValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000018 /* ExportValidator.swift */; };
+		AA000019 /* InvoiceSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000019 /* InvoiceSchema.swift */; };
+		AA00001A /* TaobaoMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00001A /* TaobaoMatcher.swift */; };
+		AA00001B /* TaobaoOrder.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00001B /* TaobaoOrder.swift */; };
+		AA00001C /* TaobaoOrderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00001C /* TaobaoOrderStore.swift */; };
+		AA00001D /* TaobaoReconcileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00001D /* TaobaoReconcileView.swift */; };
+		AA00001E /* WatchFolderSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00001E /* WatchFolderSyncService.swift */; };
+		AA00001F /* WatchFolderSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00001F /* WatchFolderSettingsView.swift */; };
+		AA000020 /* ReimburseEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000020 /* ReimburseEntity.swift */; };
+		AA000021 /* EntityTitleMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000021 /* EntityTitleMatcher.swift */; };
+		AA000022 /* EntityManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000022 /* EntityManagementView.swift */; };
+		AA000023 /* EntityWorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000023 /* EntityWorkspaceView.swift */; };
+		AA000024 /* DirectExportButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000024 /* DirectExportButton.swift */; };
+		AA200010 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = AB200010 /* AppIcon.icns */; };
+		AA100001 /* FapiaoParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB100001 /* FapiaoParserTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AB000000 /* InvoiceManager.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InvoiceManager.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB000001 /* InvoiceManagerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvoiceManagerApp.swift; sourceTree = "<group>"; };
+		AB000002 /* Invoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Invoice.swift; sourceTree = "<group>"; };
+		AB000003 /* ReimburseGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReimburseGroup.swift; sourceTree = "<group>"; };
+		AB000004 /* FapiaoParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/InvoiceManagerCore/FapiaoParser.swift; sourceTree = SOURCE_ROOT; };
+		AB000005 /* ImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportService.swift; sourceTree = "<group>"; };
+		AB000006 /* InvoiceFileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvoiceFileStore.swift; sourceTree = "<group>"; };
+		AB000007 /* PDFTextExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/InvoiceManagerCore/PDFTextExtractor.swift; sourceTree = SOURCE_ROOT; };
+		AB000008 /* TemplateMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/InvoiceManagerCore/TemplateMatcher.swift; sourceTree = SOURCE_ROOT; };
+		AB000009 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		AB00000A /* CreateGroupSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateGroupSheet.swift; sourceTree = "<group>"; };
+		AB00000B /* GroupListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupListView.swift; sourceTree = "<group>"; };
+		AB00000C /* InvoiceDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvoiceDetailView.swift; sourceTree = "<group>"; };
+		AB00000D /* InvoiceListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvoiceListView.swift; sourceTree = "<group>"; };
+		AB00000E /* PDFPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFPreviewView.swift; sourceTree = "<group>"; };
+		AB00000F /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		AB000010 /* InvoiceWorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvoiceWorkspaceView.swift; sourceTree = "<group>"; };
+		AB000011 /* PieChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieChartView.swift; sourceTree = "<group>"; };
+		AB000012 /* InvoiceAnalytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/InvoiceManagerCore/InvoiceAnalytics.swift; sourceTree = SOURCE_ROOT; };
+		AB000013 /* SidebarSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarSelection.swift; sourceTree = "<group>"; };
+		AB000014 /* XlsxWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XlsxWriter.swift; sourceTree = "<group>"; };
+		AB000015 /* InvoiceExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvoiceExporter.swift; sourceTree = "<group>"; };
+		AB000016 /* ReimbursementPackageExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReimbursementPackageExporter.swift; sourceTree = "<group>"; };
+		AB000017 /* ReimburseStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReimburseStatus.swift; sourceTree = "<group>"; };
+		AB000018 /* ExportValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportValidator.swift; sourceTree = "<group>"; };
+		AB000019 /* InvoiceSchema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvoiceSchema.swift; sourceTree = "<group>"; };
+		AB00001A /* TaobaoMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/InvoiceManagerCore/TaobaoMatcher.swift; sourceTree = SOURCE_ROOT; };
+		AB00001B /* TaobaoOrder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/InvoiceManagerCore/TaobaoOrder.swift; sourceTree = SOURCE_ROOT; };
+		AB00001C /* TaobaoOrderStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaobaoOrderStore.swift; sourceTree = "<group>"; };
+		AB00001D /* TaobaoReconcileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaobaoReconcileView.swift; sourceTree = "<group>"; };
+		AB00001E /* WatchFolderSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchFolderSyncService.swift; sourceTree = "<group>"; };
+		AB00001F /* WatchFolderSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchFolderSettingsView.swift; sourceTree = "<group>"; };
+		AB000020 /* ReimburseEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReimburseEntity.swift; sourceTree = "<group>"; };
+		AB000021 /* EntityTitleMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/InvoiceManagerCore/EntityTitleMatcher.swift; sourceTree = SOURCE_ROOT; };
+		AB000022 /* EntityManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityManagementView.swift; sourceTree = "<group>"; };
+		AB000023 /* EntityWorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityWorkspaceView.swift; sourceTree = "<group>"; };
+		AB000024 /* DirectExportButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectExportButton.swift; sourceTree = "<group>"; };
+		AB100000 /* InvoiceManagerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InvoiceManagerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB100001 /* FapiaoParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FapiaoParserTests.swift; sourceTree = "<group>"; };
+		AB200001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AB200002 /* InvoiceManager.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = InvoiceManager.entitlements; sourceTree = "<group>"; };
+		AB200010 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AC000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AC100000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AD000000 /* = root */ = {
+			isa = PBXGroup;
+			children = (
+				AD000001 /* InvoiceManager */,
+				AD000002 /* InvoiceManagerTests */,
+				AD000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AD000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AB000000 /* InvoiceManager.app */,
+				AB100000 /* InvoiceManagerTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AD000001 /* InvoiceManager */ = {
+			isa = PBXGroup;
+			children = (
+				AD000010 /* Models */,
+				AD000011 /* Services */,
+				AD000012 /* Views */,
+				AB000001 /* InvoiceManagerApp.swift */,
+				AB200010 /* AppIcon.icns */,
+				AB200001 /* Info.plist */,
+				AB200002 /* InvoiceManager.entitlements */,
+			);
+			path = InvoiceManager;
+			sourceTree = "<group>";
+		};
+		AD000010 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				AB000002 /* Invoice.swift */,
+				AB000003 /* ReimburseGroup.swift */,
+				AB000017 /* ReimburseStatus.swift */,
+				AB000019 /* InvoiceSchema.swift */,
+				AB000020 /* ReimburseEntity.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AD000011 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				AB000004 /* FapiaoParser.swift */,
+				AB000005 /* ImportService.swift */,
+				AB000015 /* InvoiceExporter.swift */,
+				AB000018 /* ExportValidator.swift */,
+				AB000012 /* InvoiceAnalytics.swift */,
+				AB000006 /* InvoiceFileStore.swift */,
+				AB000007 /* PDFTextExtractor.swift */,
+				AB000016 /* ReimbursementPackageExporter.swift */,
+				AB00001A /* TaobaoMatcher.swift */,
+				AB00001B /* TaobaoOrder.swift */,
+				AB00001C /* TaobaoOrderStore.swift */,
+				AB000008 /* TemplateMatcher.swift */,
+				AB000014 /* XlsxWriter.swift */,
+				AB00001E /* WatchFolderSyncService.swift */,
+				AB000021 /* EntityTitleMatcher.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		AD000012 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				AB000009 /* ContentView.swift */,
+				AB00000A /* CreateGroupSheet.swift */,
+				AB00000B /* GroupListView.swift */,
+				AB00000C /* InvoiceDetailView.swift */,
+				AB00000D /* InvoiceListView.swift */,
+				AB00000E /* PDFPreviewView.swift */,
+				AB00000F /* DashboardView.swift */,
+				AB000010 /* InvoiceWorkspaceView.swift */,
+				AB000011 /* PieChartView.swift */,
+				AB000013 /* SidebarSelection.swift */,
+				AB00001D /* TaobaoReconcileView.swift */,
+				AB00001F /* WatchFolderSettingsView.swift */,
+				AB000022 /* EntityManagementView.swift */,
+				AB000023 /* EntityWorkspaceView.swift */,
+				AB000024 /* DirectExportButton.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		AD000002 /* InvoiceManagerTests */ = {
+			isa = PBXGroup;
+			children = (
+				AB100001 /* FapiaoParserTests.swift */,
+			);
+			path = InvoiceManagerTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AE000000 /* InvoiceManager */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AF000003 /* Build configuration list for PBXNativeTarget "InvoiceManager" */;
+			buildPhases = (
+				AE000001 /* Sources */,
+				AC000000 /* Frameworks */,
+				AE000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = InvoiceManager;
+			productName = InvoiceManager;
+			productReference = AB000000 /* InvoiceManager.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AE100000 /* InvoiceManagerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AF000004 /* Build configuration list for PBXNativeTarget "InvoiceManagerTests" */;
+			buildPhases = (
+				AE100001 /* Sources */,
+				AC100000 /* Frameworks */,
+				AE100002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AE100003 /* PBXTargetDependency */,
+			);
+			name = InvoiceManagerTests;
+			productName = InvoiceManagerTests;
+			productReference = AB100000 /* InvoiceManagerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AF000000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = AF000001 /* Build configuration list for PBXProject */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = ("zh-Hans", Base);
+			mainGroup = AD000000 /* = root */;
+			productRefGroup = AD000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AE000000 /* InvoiceManager */,
+				AE100000 /* InvoiceManagerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AE000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA200010 /* AppIcon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AE100002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AE000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000001 /* InvoiceManagerApp.swift in Sources */,
+				AA000002 /* Invoice.swift in Sources */,
+				AA000003 /* ReimburseGroup.swift in Sources */,
+				AA000004 /* FapiaoParser.swift in Sources */,
+				AA000005 /* ImportService.swift in Sources */,
+				AA000006 /* InvoiceFileStore.swift in Sources */,
+				AA000007 /* PDFTextExtractor.swift in Sources */,
+				AA000008 /* TemplateMatcher.swift in Sources */,
+				AA000009 /* ContentView.swift in Sources */,
+				AA00000A /* CreateGroupSheet.swift in Sources */,
+				AA00000B /* GroupListView.swift in Sources */,
+				AA00000C /* InvoiceDetailView.swift in Sources */,
+				AA00000D /* InvoiceListView.swift in Sources */,
+				AA00000E /* PDFPreviewView.swift in Sources */,
+				AA00000F /* DashboardView.swift in Sources */,
+				AA000010 /* InvoiceWorkspaceView.swift in Sources */,
+				AA000011 /* PieChartView.swift in Sources */,
+				AA000012 /* InvoiceAnalytics.swift in Sources */,
+				AA000013 /* SidebarSelection.swift in Sources */,
+				AA000014 /* XlsxWriter.swift in Sources */,
+				AA000015 /* InvoiceExporter.swift in Sources */,
+				AA000016 /* ReimbursementPackageExporter.swift in Sources */,
+				AA000017 /* ReimburseStatus.swift in Sources */,
+				AA000018 /* ExportValidator.swift in Sources */,
+				AA000019 /* InvoiceSchema.swift in Sources */,
+				AA00001A /* TaobaoMatcher.swift in Sources */,
+				AA00001B /* TaobaoOrder.swift in Sources */,
+				AA00001C /* TaobaoOrderStore.swift in Sources */,
+				AA00001D /* TaobaoReconcileView.swift in Sources */,
+				AA00001E /* WatchFolderSyncService.swift in Sources */,
+				AA00001F /* WatchFolderSettingsView.swift in Sources */,
+				AA000020 /* ReimburseEntity.swift in Sources */,
+				AA000021 /* EntityTitleMatcher.swift in Sources */,
+				AA000022 /* EntityManagementView.swift in Sources */,
+				AA000023 /* EntityWorkspaceView.swift in Sources */,
+				AA000024 /* DirectExportButton.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AE100001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA100001 /* FapiaoParserTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AE100003 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AE000000 /* InvoiceManager */;
+			targetProxy = AE100004 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXContainerItemProxy section */
+		AE100004 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AF000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AE000000;
+			remoteInfo = InvoiceManager;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin XCBuildConfiguration section */
+		AF100000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AF100001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		AF100002 /* Debug (app) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = InvoiceManager/InvoiceManager.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = InvoiceManager/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainNibFile = "";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.invoicemanager.InvoiceManager;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AF100003 /* Release (app) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = InvoiceManager/InvoiceManager.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = InvoiceManager/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainNibFile = "";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.invoicemanager.InvoiceManager;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AF100004 /* Debug (tests) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.invoicemanager.InvoiceManagerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InvoiceManager.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/InvoiceManager";
+			};
+			name = Debug;
+		};
+		AF100005 /* Release (tests) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.invoicemanager.InvoiceManagerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InvoiceManager.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/InvoiceManager";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AF000001 /* Build configuration list for PBXProject */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AF100000 /* Debug */,
+				AF100001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AF000003 /* Build configuration list for PBXNativeTarget "InvoiceManager" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AF100002 /* Debug (app) */,
+				AF100003 /* Release (app) */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AF000004 /* Build configuration list for PBXNativeTarget "InvoiceManagerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AF100004 /* Debug (tests) */,
+				AF100005 /* Release (tests) */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = AF000000 /* Project object */;
+}
