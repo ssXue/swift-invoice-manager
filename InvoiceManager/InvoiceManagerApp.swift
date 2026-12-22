@@ -35,6 +35,10 @@ struct InvoiceManagerApp: App {
     let container: ModelContainer
 
     init() {
+        // `InvoiceManager mcp`：作为 stdio 桥接进程运行，不打开库、不起界面。
+        if CommandLine.arguments.dropFirst().contains("mcp") {
+            MCPBridge.run()
+        }
         do {
             container = try InvoiceStore.bootstrap()
         } catch {
@@ -42,6 +46,8 @@ struct InvoiceManagerApp: App {
             InvoiceStore.snapshotBrokenStore()
             fatalError("数据库初始化失败，已自动备份。请检查后重试。\n\(error.localizedDescription)")
         }
+        // MCP 入口：供智能体经桥接进程读写发票库（监听失败只记日志，不影响界面）。
+        MCPServer.shared.start(container: container)
     }
 
     @FocusedValue(\.sidebarSelection) private var sidebarSelection

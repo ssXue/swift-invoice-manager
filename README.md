@@ -17,6 +17,7 @@
 - **Excel 详单导出**：单个项目导出为 xlsx
 - **报销包导出**：单个项目导出为「Excel + 全部 PDF」zip 包
 - **搜索**：按标题、事由、发票号、购销方筛选
+- **MCP 入口**：智能体（如 ZCode）可读取发票库和原件 PDF 路径、回写报销状态（见下文「MCP 入口」）
 
 ## 支持的发票类型
 
@@ -42,6 +43,28 @@
 
 - 结构化数据：SwiftData 本地数据库
 - PDF 原件：复制进 App 容器（`Application Support/InvoiceManager/invoices/`），原件丢失不影响已导入数据
+
+## MCP 入口
+
+软件负责理票，智能体负责报销：以 stdio MCP 服务器的形式暴露 4 个工具，命令是 `InvoiceManager mcp`。
+
+| 工具 | 作用 |
+|---|---|
+| `list_entities` | 报销主体清单（名称、税号、张数、未报销数）和待建档数 |
+| `query_invoices` | 查发票：识别字段、报销状态、归属主体、所属记录，以及原件 PDF 的绝对路径 |
+| `list_records` | 查报销记录 |
+| `record_reimbursement` | 回写报销结果：新建记录（默认记为已提交），或按记录 id 转为已报销；已在记录中的发票一律拒收，防止重复报销 |
+
+在 ZCode 里注册（`~/.zcode/cli/config.json` 的 `mcp.servers` 下）：
+
+```json
+"invoicemanager": {
+  "command": "/Applications/InvoiceManager.app/Contents/MacOS/InvoiceManager",
+  "args": ["mcp"]
+}
+```
+
+只有实际调用工具时才会连到「发票管理」主进程（没开则后台拉起）；数据库始终只由主进程打开。
 
 ## 下载与首次使用
 

@@ -43,6 +43,7 @@
 		AA000022 /* EntityManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000022 /* EntityManagementView.swift */; };
 		AA000023 /* EntityWorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000023 /* EntityWorkspaceView.swift */; };
 		AA000024 /* DirectExportButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000024 /* DirectExportButton.swift */; };
+		AA000025 /* MCPServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000025 /* MCPServer.swift */; };
 		AA200010 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = AB200010 /* AppIcon.icns */; };
 		AA100001 /* FapiaoParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB100001 /* FapiaoParserTests.swift */; };
 /* End PBXBuildFile section */
@@ -85,6 +86,7 @@
 		AB000022 /* EntityManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityManagementView.swift; sourceTree = "<group>"; };
 		AB000023 /* EntityWorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityWorkspaceView.swift; sourceTree = "<group>"; };
 		AB000024 /* DirectExportButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectExportButton.swift; sourceTree = "<group>"; };
+		AB000025 /* MCPServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCPServer.swift; sourceTree = "<group>"; };
 		AB100000 /* InvoiceManagerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InvoiceManagerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB100001 /* FapiaoParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FapiaoParserTests.swift; sourceTree = "<group>"; };
 		AB200001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -172,6 +174,7 @@
 				AB000014 /* XlsxWriter.swift */,
 				AB00001E /* WatchFolderSyncService.swift */,
 				AB000021 /* EntityTitleMatcher.swift */,
+				AB000025 /* MCPServer.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -329,6 +332,7 @@
 				AA000022 /* EntityManagementView.swift in Sources */,
 				AA000023 /* EntityWorkspaceView.swift in Sources */,
 				AA000024 /* DirectExportButton.swift in Sources */,
+				AA000025 /* MCPServer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
