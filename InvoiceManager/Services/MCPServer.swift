@@ -85,6 +85,23 @@ enum MCP {
                 ],
                 "additionalProperties": false
             ]
+        ),
+        Tool(
+            name: "export_package",
+            description: "导出报销包（与界面「导出报销包」同一套代码）：把一组发票的 Excel 详单和全部 PDF 原件打成一个 zip，返回 zipPath。两种用法：① 新建记录——传 invoice_ids（一组未报销发票）、title、output_path，成功后生成一条已提交记录（界面显示「已导出」）并锁定发票；② 重新导出——传已有记录的 record_id 和 output_path，不改变记录状态。提醒类问题（抬头未建档或不一致、金额异常等）会先拒绝并列出，确认后带 force=true；PDF 原件缺失始终拒绝。导出失败不产生任何库变更。",
+            inputSchema: [
+                "type": "object",
+                "properties": [
+                    "invoice_ids": ["type": "array", "items": ["type": "string"],
+                                    "description": "新建记录时必填：要打包的未报销发票 id（query_invoices 返回）"],
+                    "title": ["type": "string", "description": "新建记录时的名称，如「示例公司-2026年12月报销」"],
+                    "reason": ["type": "string", "description": "报销事由/备注，可写飞书单号"],
+                    "record_id": ["type": "string", "description": "重新导出时必填：记录 id（list_records 返回）"],
+                    "output_path": ["type": "string", "description": "zip 存到哪里：已有目录（用建议文件名）或完整文件路径；不会覆盖已有文件"],
+                    "force": ["type": "boolean", "description": "true = 越过提醒类问题；缺省 false"]
+                ],
+                "additionalProperties": false
+            ]
         )
     ]
 
@@ -448,6 +465,7 @@ private enum MCPServices {
         case "query_invoices": return try queryInvoices(arguments, context: context)
         case "list_records": return try listRecords(arguments, context: context)
         case "record_reimbursement": return try recordReimbursement(arguments, context: context)
+        case "export_package": return try exportPackage(arguments, context: context)
         default: throw Failure("未知工具：\(name)")
         }
     }
@@ -611,6 +629,137 @@ private enum MCPServices {
         return recordJSON(record)
     }
 
+    /// 导出报销包，两种用法：
+    /// - `invoice_ids` + `title`：把一组未报销发票打成一个报销包，并生成一条新记录；
+    /// - `record_id`：把已有记录原样再导出一次，状态不变。
+    /// 校验口径与界面一致（见 `ExportValidator`）：阻断问题一律拒绝，提醒类问题要人确认后才能越过。
+    /// 守卫：新记录在导出成功后才落库，导出失败不留下任何记录；不覆盖已有文件。
+    private static func exportPackage(_ arguments: [String: Any], context: ModelContext) throws -> [String: Any] {
+        let entities = try context.fetch(FetchDescriptor<ReimburseEntity>()).map(\.snapshot)
+        let destination = try exportDestination(arguments["output_path"])
+
+        if let recordID = uuid(arguments["record_id"]) {
+            guard let record = try context.fetch(FetchDescriptor<ReimburseGroup>())
+                .first(where: { $0.id == recordID }) else {
+                throw Failure("找不到这条报销记录，请重新 list_records")
+            }
+            guard !record.invoices.isEmpty else {
+                throw Failure("记录「\(record.title)」下没有发票，无法导出")
+            }
+            let report = ExportValidator.validate(group: record, entities: entities)
+            try checkBeforeExport(report, arguments)
+            let url = try destination.url(suggestedName: ReimbursementPackageExporter.suggestedFilename(record))
+            try ensureIdle(context: context)
+            try ReimbursementPackageExporter.export(group: record, to: url)
+            let previousStatus = record.status
+            record.markExported()
+            do {
+                try context.save()
+            } catch {
+                record.status = previousStatus
+                throw Failure("报销包已导出到 \(url.path)，但记录状态未能保存：\(error.localizedDescription)")
+            }
+            return exportJSON(record, to: url, report)
+        }
+
+        guard let idStrings = arguments["invoice_ids"] as? [String], !idStrings.isEmpty else {
+            throw Failure("缺少 invoice_ids（新建记录并导出）或 record_id（重新导出）")
+        }
+        let ids = Set(idStrings.compactMap { UUID(uuidString: $0) })
+        guard ids.count == idStrings.count else { throw Failure("invoice_ids 里有无法识别的 id") }
+        let invoices = try context.fetch(FetchDescriptor<Invoice>()).filter { ids.contains($0.id) }
+        guard invoices.count == ids.count else {
+            throw Failure("有 \(ids.count - invoices.count) 张发票不在发票库里，请重新 query_invoices")
+        }
+        if let record = invoices.first(where: { $0.group != nil })?.group {
+            let recorded = invoices.filter { $0.group != nil }
+            throw Failure("以下发票已在记录「\(record.title)」（\(record.status.displayName)）中，不能重复导出，要再导一次请传 record_id：\(numbers(recorded))")
+        }
+
+        let title = (arguments["title"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !title.isEmpty else {
+            throw Failure("新建报销记录需要 title（如「示例公司-2026年12月报销」）")
+        }
+        let report = ExportValidator.validate(invoices: invoices, entities: entities)
+        try checkBeforeExport(report, arguments)
+
+        try ensureIdle(context: context)
+        try context.save()      // 先存现场，保证 rollback 只撤本次变更
+
+        let reason = (arguments["reason"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let record = ReimburseGroup(title: title, reason: reason, date: .now)
+        context.insert(record)
+        let url: URL
+        do {
+            guard Invoice.reassign(invoices, to: record) else {
+                throw Failure("所选发票无法归入报销记录")
+            }
+            url = try destination.url(suggestedName: ReimbursementPackageExporter.suggestedFilename(record))
+            try ReimbursementPackageExporter.export(group: record, to: url)
+        } catch {
+            context.rollback()
+            throw Failure("导出失败，未生成记录，所选发票已退回：\(error.localizedDescription)")
+        }
+        // 导出成功才落库：记录生而「已导出」，「未导出」态不落库。
+        record.markExported()
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw Failure("报销包已导出到 \(url.path)，但记录未能保存，所选发票已退回：\(error.localizedDescription)")
+        }
+        return exportJSON(record, to: url, report)
+    }
+
+    /// 导出前的就绪校验：阻断问题一律拒绝；提醒类问题缺省也拒绝，由人确认后带 force=true 越过。
+    private static func checkBeforeExport(_ report: ExportValidator.Report, _ arguments: [String: Any]) throws {
+        if report.hasBlockingIssues {
+            throw Failure("以下问题必须先处理，无法导出：\n\n"
+                + ExportValidator.Report(issues: report.blockingIssues).message)
+        }
+        let reminders = report.issues.filter { !$0.isBlocking }
+        if !reminders.isEmpty, arguments["force"] as? Bool != true {
+            throw Failure("导出前请先确认以下问题，确认无误后带 force=true 重试：\n\n"
+                + ExportValidator.Report(issues: reminders).message)
+        }
+    }
+
+    /// `output_path` 的两种写法：已有目录（文件名用建议名），或完整文件路径（父目录须已存在）。
+    private struct ExportDestination {
+        let directory: URL
+        let fileName: String?
+
+        /// 补全 .zip 后缀；拒绝覆盖已有文件（界面上这一步由保存面板确认）。
+        func url(suggestedName: String) throws -> URL {
+            var url = directory.appendingPathComponent(fileName ?? suggestedName)
+            if url.pathExtension.lowercased() != "zip" {
+                url.appendPathExtension("zip")
+            }
+            guard !FileManager.default.fileExists(atPath: url.path) else {
+                throw Failure("文件已存在，换一个文件名：\(url.path)")
+            }
+            return url
+        }
+    }
+
+    private static func exportDestination(_ value: Any?) throws -> ExportDestination {
+        guard let raw = (value as? String)?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else {
+            throw Failure("缺少 output_path：请指定报销包 zip 的保存目录或完整路径")
+        }
+        let path = (raw as NSString).expandingTildeInPath
+        var isDirectory: ObjCBool = false
+        if FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory), isDirectory.boolValue {
+            return ExportDestination(directory: URL(fileURLWithPath: path, isDirectory: true), fileName: nil)
+        }
+        let url = URL(fileURLWithPath: path)
+        let parent = url.deletingLastPathComponent()
+        guard FileManager.default.fileExists(atPath: parent.path, isDirectory: &isDirectory),
+              isDirectory.boolValue else {
+            throw Failure("output_path 的目录不存在：\(parent.path)")
+        }
+        return ExportDestination(directory: parent, fileName: url.lastPathComponent)
+    }
+
     /// 界面有进行中的操作时拒绝写：模态/挂起的 sheet，或内存里尚未完成的「未导出」记录。
     private static func ensureIdle(context: ModelContext) throws {
         let panelUp = NSApp.modalWindow != nil
@@ -662,6 +811,14 @@ private enum MCPServices {
             "invoiceCount": record.invoices.count,
             "totalAmount": String(format: "%.2f", record.totalAmount)
         ]
+    }
+
+    /// 导出结果：记录信息 + zip 路径。仍存在的提醒如实带回，便于智能体转告用户。
+    private static func exportJSON(_ record: ReimburseGroup, to url: URL, _ report: ExportValidator.Report) -> [String: Any] {
+        var payload = recordJSON(record)
+        payload["zipPath"] = url.path
+        payload["warnings"] = ExportValidator.Report(issues: report.issues.filter { !$0.isBlocking }).message
+        return payload
     }
 
     private static func numbers(_ invoices: [Invoice]) -> String {
