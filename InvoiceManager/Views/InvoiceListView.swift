@@ -2391,14 +2391,35 @@ extension SheetHeader where Trailing == EmptyView {
 
 /// sheet 式保存面板：在主窗口内呈现，回调返回所选 URL（取消为 nil）。
 /// 替代 runModal —— 不再冻结整个事件循环，面板期间界面动画不中断。
+///
+/// 锚点取最外层窗口，并等它身上的 sheet 拆完再挂：调用方常处在即将关闭的表单/告警里
+/// （此时 keyWindow 就是那个 sheet），面板挂上去会随之一同被拆掉——回调拿到非 OK，
+/// 导出无声取消；而窗口身上还压着 sheet 时立即挂，会被 AppKit 丢弃、回调永不触发。
 func presentSavePanel(_ panel: NSSavePanel, completion: @escaping (URL?) -> Void) {
-    if let window = NSApp.keyWindow ?? NSApp.mainWindow {
-        panel.beginSheetModal(for: window) { response in
-            completion(response == .OK ? panel.url : nil)
+    let runModal = { completion(panel.runModal() == .OK ? panel.url : nil) }
+    guard let key = NSApp.keyWindow ?? NSApp.mainWindow else { return runModal() }
+    var anchor = key
+    while let parent = anchor.sheetParent { anchor = parent }
+
+    let deadline = Date().addingTimeInterval(1)
+    func present() {
+        // SwiftUI 告警窗不一定计入 attachedSheet，可见的 sheet 窗口一并算
+        let liveSheet = anchor.attachedSheet != nil || NSApp.windows.contains { window in
+            guard window.isVisible, window !== anchor else { return false }
+            var top = window
+            while let parent = top.sheetParent { top = parent }
+            return top === anchor
         }
-    } else {
-        completion(panel.runModal() == .OK ? panel.url : nil)
+        if liveSheet {
+            guard Date() < deadline else { return runModal() }   // 等不到（异常）：退回模态面板，不卡流程
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.016, execute: present)
+        } else {
+            panel.beginSheetModal(for: anchor) { response in
+                completion(response == .OK ? panel.url : nil)
+            }
+        }
     }
+    present()
 }
 
 /// 删除涉及已导出记录时的补充说明（单张/批量、发票库/记录页共用）。
